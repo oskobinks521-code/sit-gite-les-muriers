@@ -1,0 +1,28 @@
+# === Backend ===
+# git-gateway permet au client de modifier le dépôt via Netlify Identity,
+# sans aucun accès direct à GitHub.
+backend:
+  name: git-gateway
+  branch: main   # branche sur laquelle les modifications sont enregistrées
+
+# === Médias ===
+# Dossier où sont stockées les images uploadées par le client.
+media_folder: "images/uploads"   # emplacement réel dans le dépôt
+public_folder: "/images/uploads" # chemin utilisé dans les URLs du site
+
+# === Contenu éditable ===
+collections:
+  - name: "accueil"
+    label: "Page d'accueil"
+    files:
+      - name: "contenu"
+        label: "Contenu de la page d'accueil"
+        file: "content.json"   # fichier ciblé, à la racine du projet
+        fields:
+          - label: "Phrase de promotion"
+            name: "texte_promo"
+            widget: "string"
+
+          - label: "Photo du gîte"
+            name: "photo_gite"
+            widget: "image"
